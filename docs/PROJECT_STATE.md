@@ -469,7 +469,7 @@ def validate_image_field(file_field, form):
 ```python
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('core.urls')),
+    path('', include('apps.core.urls')),
 ]
 
 # Custom error handlers
