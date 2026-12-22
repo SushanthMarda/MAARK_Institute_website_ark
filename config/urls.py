@@ -1,5 +1,5 @@
 """
-URL configuration for mark_mcefra project.
+URL configuration for MAARK Institute project.
 """
 import os
 from django.contrib import admin
@@ -11,7 +11,7 @@ from django.shortcuts import render
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('core.urls')),
+    path('', include('apps.core.urls')),
 ]
 
 

@@ -41,42 +41,46 @@ This is a Django-based website for **MAARK Institute Defence Academy** - an Athl
 ├── db_dump.json                  # Database dump file
 ├── manage.py                     # Django management script
 ├── Procfile                      # Heroku-style process file (gunicorn web worker)
-├── PROJECT_STATE.md              # This file
 ├── README.md                     # Project documentation
-├── requirements.txt              # Python dependencies (7 new added)
-├── core/                         # Main Django app
-├── mark_mcefra/                  # Project configuration
+├── requirements.txt              # Python dependencies
+├── apps/                         # Django apps namespace
+│   └── core/                     # Main Django app
+├── config/                       # Project configuration (settings, urls, wsgi)
+├── docs/
+│   └── PROJECT_STATE.md          # This file (full project documentation)
 ├── media/                        # User-uploaded media files
 ├── static/                       # Static assets (CSS, JS, images)
 └── templates/                    # Django templates
 ```
 
-### Core App (`core/`)
+### Core App (`apps/core/`)
 ```
-core/
-├── __init__.py                   # Package initialization
-├── admin.py                      # Django admin configurations (6 models registered)
-├── apps.py                       # App configuration
-├── forms.py                      # Form definitions (7 forms with image validation)
-├── models.py                     # Database models (6 models)
-├── tests.py                      # Test cases (empty/default)
-├── urls.py                       # App-level URL routing (40 routes incl. health check)
-├── views.py                      # View functions (29 views incl. health_check)
-├── migrations/                   # Database migrations (5 migrations)
-│   ├── __init__.py
-│   ├── 0001_initial.py          # Initial models
-│   ├── 0002_successstory_batch.py
-│   ├── 0003_infrastructure.py
-│   ├── 0004_jobnotification.py
-│   └── 0005_coach_facebook_coach_instagram_coach_linkedin_and_more.py
-└── templatetags/
-    ├── __init__.py
-    └── custom_filters.py         # Custom template filter: get_item
+apps/
+├── __init__.py                   # Apps namespace package
+└── core/
+    ├── __init__.py               # Package initialization
+    ├── admin.py                  # Django admin configurations (6 models registered)
+    ├── apps.py                   # App configuration (name='apps.core')
+    ├── forms.py                  # Form definitions (7 forms with image validation)
+    ├── models.py                 # Database models (6 models)
+    ├── tests.py                  # Test cases (empty/default)
+    ├── urls.py                   # App-level URL routing (40 routes incl. health check)
+    ├── views.py                  # View functions (29 views incl. health_check)
+    ├── migrations/               # Database migrations (5 migrations)
+    │   ├── __init__.py
+    │   ├── 0001_initial.py       # Initial models
+    │   ├── 0002_successstory_batch.py
+    │   ├── 0003_infrastructure.py
+    │   ├── 0004_jobnotification.py
+    │   └── 0005_coach_facebook_coach_instagram_coach_linkedin_and_more.py
+    └── templatetags/
+        ├── __init__.py
+        └── custom_filters.py     # Custom template filter: get_item
 ```
 
-### Project Configuration (`mark_mcefra/`)
+### Project Configuration (`config/`)
 ```
-mark_mcefra/
+config/
 ├── __init__.py
 ├── asgi.py                       # ASGI configuration
 ├── settings.py                   # Fully production-ready settings (env-driven)
@@ -309,7 +313,7 @@ templates/
 
 ## 4. DETAILED FUNCTIONALITY BREAKDOWN
 
-### Models (`core/models.py`) - 6 Models
+### Models (`apps/core/models.py`) - 6 Models
 
 #### 1. **UserProfile** (Lines 6-14)
 - **Purpose**: Extended user profile beyond Django's User model
@@ -318,7 +322,7 @@ templates/
   - `full_name` (CharField, max 100)
   - `phone_number` (CharField, max 15, nullable)
   - `created_at` (DateTimeField, auto_now_add)
-- **Admin**: Registered in [`admin.py`](core/admin.py:5) with list_display, search_fields, list_filter
+- **Admin**: Registered in [`admin.py`](apps/core/admin.py:5) with list_display, search_fields, list_filter
 
 #### 2. **Coach** (Lines 17-43)
 - **Purpose**: Single coach/institute head information (singleton pattern - only one expected)
@@ -332,7 +336,7 @@ templates/
   - `office_hours_mon_fri`, `office_hours_saturday`, `office_hours_sunday` (CharField, max 50, defaults)
   - `created_at`, `updated_at` (DateTimeField)
 - **Meta**: `verbose_name_plural = "Coach"` (singular)
-- **Admin**: Registered in [`admin.py`](core/admin.py:12) with list_display, search_fields, list_filter
+- **Admin**: Registered in [`admin.py`](apps/core/admin.py:12) with list_display, search_fields, list_filter
 
 #### 3. **Event** (Lines 46-66)
 - **Purpose**: Institute events with status tracking
@@ -344,7 +348,7 @@ templates/
   - `status` (CharField, choices: ongoing/completed/upcoming, default: upcoming)
   - `created_at`, `updated_at` (DateTimeField)
 - **Meta**: Ordering by `-date` (newest first)
-- **Admin**: Registered in [`admin.py`](core/admin.py:19) with date_hierarchy, list_filter on status/date
+- **Admin**: Registered in [`admin.py`](apps/core/admin.py:19) with date_hierarchy, list_filter on status/date
 
 #### 4. **SuccessStory** (Lines 69-83)
 - **Purpose**: Student achievement testimonials
@@ -356,7 +360,7 @@ templates/
   - `image` (ImageField, upload_to='success_images/')
   - `created_at`, `updated_at` (DateTimeField)
 - **Meta**: Ordering by `-created_at`
-- **Admin**: Registered in [`admin.py`](core/admin.py:27)
+- **Admin**: Registered in [`admin.py`](apps/core/admin.py:27)
 
 #### 5. **Infrastructure** (Lines 86-98)
 - **Purpose**: Institute facilities showcase
@@ -366,7 +370,7 @@ templates/
   - `image` (ImageField, upload_to='infrastructure_images/')
   - `created_at`, `updated_at` (DateTimeField)
 - **Meta**: Ordering by `id`
-- **Admin**: Now registered in [`admin.py`](core/admin.py:34) with list_display, search_fields, list_filter, date_hierarchy
+- **Admin**: Now registered in [`admin.py`](apps/core/admin.py:34) with list_display, search_fields, list_filter, date_hierarchy
 
 #### 6. **JobNotification** (Lines 101-114)
 - **Purpose**: Job openings with application links
@@ -376,11 +380,11 @@ templates/
   - `start_date`, `end_date` (DateField)
   - `created_at`, `updated_at` (DateTimeField)
 - **Meta**: Ordering by `-created_at`
-- **Admin**: Now registered in [`admin.py`](core/admin.py:42) with list_display, search_fields, list_filter
+- **Admin**: Now registered in [`admin.py`](apps/core/admin.py:42) with list_display, search_fields, list_filter
 
 ---
 
-### Forms (`core/forms.py`) - 7 Forms
+### Forms (`apps/core/forms.py`) - 7 Forms
 
 All ImageFields now enforce size (5MB) and extension validation (.jpg, .jpeg, .png, .webp).
 
@@ -394,7 +398,7 @@ All ImageFields now enforce size (5MB) and extension validation (.jpg, .jpeg, .p
 | `InfrastructureForm` | Infrastructure | title, description, image | description: Textarea(rows=4) | ✓ `clean_image()` |
 | `JobNotificationForm` | JobNotification | role, registration_link, start_date, end_date | dates: DateInput(type='date') | N/A (no image field) |
 
-**Image Validation Module** ([`core/forms.py`](core/forms.py:9)-[`28`]):
+**Image Validation Module** ([`apps/core/forms.py`](apps/core/forms.py:9)-[`28`]):
 ```python
 MAX_IMAGE_SIZE = 5 * 1024 * 1024  # 5 MB
 ALLOWED_IMAGE_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.webp'}
@@ -406,7 +410,7 @@ def validate_image_field(file_field, form):
 
 ---
 
-### Views (`core/views.py`) - 29 View Functions
+### Views (`apps/core/views.py`) - 29 View Functions
 
 #### Public Pages (7 views)
 
@@ -461,7 +465,7 @@ def validate_image_field(file_field, form):
 
 ### URL Configuration
 
-#### Root URLs ([`mark_mcefra/urls.py`](mark_mcefra/urls.py))
+#### Root URLs ([`config/urls.py`](config/urls.py))
 ```python
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -482,7 +486,7 @@ if not settings.DEBUG and not os.environ.get('CLOUDINARY_URL') and os.environ.ge
     urlpatterns += [re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT})]
 ```
 
-#### App URLs ([`core/urls.py`](core/urls.py)) - 40 Routes
+#### App URLs ([`apps/core/urls.py`](apps/core/urls.py)) - 40 Routes
 
 **Health Check (1):**
 - `/health/` → `health_check`
@@ -538,13 +542,13 @@ if not settings.DEBUG and not os.environ.get('CLOUDINARY_URL') and os.environ.ge
 - **Standalone** (does not extend base.html) - ensures rendering even when template system has issues
 - Inline CSS styling with theme colors
 - Returns proper HTTP 404 status code
-- Error handler registered in [`mark_mcefra/urls.py`](mark_mcefra/urls.py:21)
+- Error handler registered in [`config/urls.py`](config/urls.py:21)
 
 #### `500.html` (74 lines) - NEW
 - **Standalone** (does not extend base.html) - ensures rendering even when template system has issues
 - Inline CSS styling with theme colors
 - Returns proper HTTP 500 status code
-- Error handler registered in [`mark_mcefra/urls.py`](mark_mcefra/urls.py:25)
+- Error handler registered in [`config/urls.py`](config/urls.py:25)
 
 #### `home.html` (37 lines)
 - **Extends**: base.html
@@ -603,7 +607,7 @@ if not settings.DEBUG and not os.environ.get('CLOUDINARY_URL') and os.environ.ge
 
 ---
 
-## 5. SETTINGS BREAKDOWN (`mark_mcefra/settings.py`)
+## 5. SETTINGS BREAKDOWN (`config/settings.py`)
 
 ### Environment-Driven Configuration
 
@@ -700,7 +704,7 @@ python manage.py migrate --no-input
 
 ### `Procfile`
 ```
-web: gunicorn mark_mcefra.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+web: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60
 ```
 - **Purpose**: Heroku process file defining web worker
 - Uses gunicorn with 2 workers, 60s timeout, binds to `$PORT`
@@ -751,7 +755,7 @@ db.sqlite3                  # Database
 
 ---
 
-## 7. ADMIN CONFIGURATION (`core/admin.py`)
+## 7. ADMIN CONFIGURATION (`apps/core/admin.py`)
 
 All 6 models now registered with proper `list_display`, `search_fields`, `list_filter`:
 
@@ -804,12 +808,12 @@ All 6 models now registered with proper `list_display`, `search_fields`, `list_f
 
 ### Public Page Requests
 ```
-URL → core/urls.py → views.py (public function) → Model.query → Template.render(Context) → HTML
+URL → apps/core/urls.py → views.py (public function) → Model.query → Template.render(Context) → HTML
 ```
 
 ### Admin Operations
 ```
-URL → core/urls.py → @login_required + superuser check → views.py (admin function) 
+URL → apps/core/urls.py → @login_required + superuser check → views.py (admin function)
     → GET: Form/Template
     → POST: Form.validate() → Model.save() → Redirect to admin_dashboard
     → AJAX DELETE: @require_POST → Model.delete() → JsonResponse
@@ -838,7 +842,7 @@ Logout → POST-only → logout() → Redirect home
 
 | # | Issue | Fix Applied |
 |---|-------|-------------|
-| 1 | **404/500 handlers not wired** | Custom `handler404` and `handler500` registered in [`mark_mcefra/urls.py`](mark_mcefra/urls.py:21-27); standalone templates [`404.html`](templates/404.html) and [`500.html`](templates/500.html) created |
+| 1 | **404/500 handlers not wired** | Custom `handler404` and `handler500` registered in [`config/urls.py`](config/urls.py:21-27); standalone templates [`404.html`](templates/404.html) and [`500.html`](templates/500.html) created |
 | 2 | **X_FRAME_OPTIONS not set** | Set to `'DENY'` in security headers (when `not DEBUG`) |
 | 3 | **GET-based logout possible** | `user_logout` now requires POST; returns redirect for GET requests |
 | 4 | **GET-based deletes possible** | All delete views decorated with `@require_POST` |

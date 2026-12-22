@@ -1,5 +1,5 @@
 """
-Django settings for mark_mcefra project.
+Django settings for config project.
 """
 
 from pathlib import Path
@@ -43,7 +43,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'core',
+    'apps.core.apps.CoreConfig',
 ]
 
 MIDDLEWARE = [
@@ -57,7 +57,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'mark_mcefra.urls'
+ROOT_URLCONF = 'config.urls'
 
 TEMPLATES = [
     {
@@ -75,7 +75,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'mark_mcefra.wsgi.application'
+WSGI_APPLICATION = 'config.wsgi.application'
 
 
 # Database

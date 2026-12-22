@@ -41,17 +41,22 @@
 
 ```text
 MAARK-Institute/
-├── core/                 # Main app (models, views, forms, admin)
-│   ├── models.py         # UserProfile, Coach, Event, SuccessStory, Infrastructure, JobNotification
-│   ├── views.py          # 28 views (public, auth, admin, dashboard)
-│   └── forms.py          # 7 forms with image validation
-├── mark_mcefra/          # Project config
-│   ├── settings.py       # Env-driven, WhiteNoise, Cloudinary, security headers
-│   └── urls.py           # Root URLs + /health/ + error handlers
-├── templates/            # 17 templates (base, pages, forms, dashboards, 404/500)
-├── static/               # CSS (2300+ lines), JS (300+ lines), images
-├── build.sh              # CI build: install → collectstatic → migrate
-└── Procfile              # gunicorn web process
+├── apps/
+│   └── core/               # Main app (models, views, forms, admin)
+│       ├── models.py       # 6 models (UserProfile, Coach, Event, …)
+│       ├── views.py        # 29 views (public, auth, admin, dashboard)
+│       └── forms.py        # 7 forms with image validation
+├── config/                 # Project configuration
+│   ├── settings.py         # Env-driven, WhiteNoise, Cloudinary, security
+│   ├── urls.py             # Root URLs + /health/ + error handlers
+│   ├── wsgi.py
+│   └── asgi.py
+├── docs/
+│   └── PROJECT_STATE.md    # Full project documentation
+├── templates/              # 19 templates (base, pages, forms, 404/500)
+├── static/                 # CSS, JS, images
+├── build.sh                # CI build: install → collectstatic → migrate
+└── Procfile                # gunicorn web process
 ```
 
 ---
@@ -85,7 +90,7 @@ Visit `http://localhost:8000` ✦
 
 **Heroku / Render / Railway / Fly.io ready:**
 - `build.sh` — installs, collects static, runs migrations
-- `Procfile` — `gunicorn mark_mcefra.wsgi:application`
+- `Procfile` — `gunicorn config.wsgi:application`
 - `/health/` — returns `{"status": "ok"}` for uptime checks
 
 <details>

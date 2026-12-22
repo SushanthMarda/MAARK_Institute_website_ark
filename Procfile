@@ -1,1 +1,1 @@
-web: gunicorn mark_mcefra.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+web: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60
