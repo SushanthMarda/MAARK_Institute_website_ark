@@ -1,6 +1,7 @@
 <div align="center">
 
-```text
+<table><tr><td align="left">
+<pre>
   ███╗   ███╗ █████╗  █████╗ ██████╗ ██╗  ██╗
   ████╗ ████║██╔══██╗██╔══██╗██╔══██╗██║ ██╔╝
   ██╔████╔██║███████║███████║██████╔╝█████╔╝ 
@@ -8,7 +9,8 @@
   ██║ ╚═╝ ██║██║  ██║██║  ██║██║  ██║██║  ██╗
   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝
            INSTITUTE DEFENCE ACADEMY
-```
+</pre>
+</td></tr></table>`
 
 **Athletics & Defence Fitness Academy — Web Portal & Admin Dashboard**
 
