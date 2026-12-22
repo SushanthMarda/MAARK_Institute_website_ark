@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+
+{% block title %}User Dashboard - Mark MCEFRA{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Welcome, {% if profile %}{{ profile.full_name }}{% else %}{{ user.username }}{% endif %}!</h1>
+            <p>Your personal dashboard</p>
+        </div>
+
+        <!-- About Coach Section -->
+        {% if coach %}
+        <div class="dashboard-section-card">
+            <div class="section-header">
+                <h2>About Your Coach</h2>
+            </div>
+            <div class="coach-section">
+                <div class="coach-details">
+                    {% if coach.image %}
+                    <img src="{{ coach.image.url }}" alt="{{ coach.name }}" class="coach-avatar">
+                    {% else %}
+                    <div class="coach-avatar placeholder">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    {% endif %}
+                    <div class="coach-info">
+                        <h3>{{ coach.name }}</h3>
+                        <p class="coach-designation">{{ coach.designation }}</p>
+                        <p class="coach-bio">{{ coach.bio }}</p>
+                    </div>
+                </div>
+                <div class="vision-mission">
+                    <div class="vision-box">
+                        <h3><i class="fas fa-eye"></i> Our Vision</h3>
+                        <p>{{ coach.vision }}</p>
+                    </div>
+                    <div class="mission-box">
+                        <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
+                        <p>{{ coach.mission }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Events Section -->
+        <div class="dashboard-section-card">
+            <div class="section-header">
+                <h2>Events</h2>
+            </div>
+            {% if ongoing_events %}
+            <h3>Ongoing Events</h3>
+            <div class="events-grid-small">
+                {% for event in ongoing_events %}
+                <div class="event-card-small">
+                    {% if event.image %}
+                    <img src="{{ event.image.url }}" alt="{{ event.title }}" class="event-image-small">
+                    {% else %}
+                    <div class="event-image-small placeholder">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    {% endif %}
+                    <div class="event-content-small">
+                        <h4>{{ event.title }}</h4>
+                        <p class="event-date-small"><i class="fas fa-calendar"></i> {{ event.date|date:"F d, Y" }}</p>
+                        <p>{{ event.description|truncatewords:15 }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% if completed_events %}
+            <h3>Completed Events</h3>
+            <div class="events-grid-small">
+                {% for event in completed_events %}
+                <div class="event-card-small">
+                    {% if event.image %}
+                    <img src="{{ event.image.url }}" alt="{{ event.title }}" class="event-image-small">
+                    {% else %}
+                    <div class="event-image-small placeholder">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    {% endif %}
+                    <div class="event-content-small">
+                        <h4>{{ event.title }}</h4>
+                        <p class="event-date-small"><i class="fas fa-calendar"></i> {{ event.date|date:"F d, Y" }}</p>
+                        <p>{{ event.description|truncatewords:15 }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% if not ongoing_events and not completed_events %}
+            <p>No events available at the moment.</p>
+            {% endif %}
+        </div>
+
+        <!-- Success Stories Section -->
+        <div class="dashboard-section-card">
+            <div class="section-header">
+                <h2>Success Stories</h2>
+            </div>
+            {% if stories %}
+            <div class="stories-grid-small">
+                {% for story in stories %}
+                <div class="story-card-small">
+                    {% if story.image %}
+                    <img src="{{ story.image.url }}" alt="{{ story.student_name }}" class="story-image-small">
+                    {% else %}
+                    <div class="story-image-small placeholder">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    {% endif %}
+                    <div class="story-content-small">
+                        <h4>{{ story.student_name }}</h4>
+                        <p class="story-achievement-small"><i class="fas fa-star"></i> {{ story.achievement }}</p>
+                        <p>{{ story.description|truncatewords:20 }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p>No success stories available yet.</p>
+            {% endif %}
+        </div>
+
+        <!-- Contact Section -->
+        {% if coach %}
+        <div class="dashboard-section-card">
+            <div class="section-header">
+                <h2>Contact Information</h2>
+            </div>
+            <div class="contact-details">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h3>Email</h3>
+                        <p><a href="mailto:{{ coach.email }}">{{ coach.email }}</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h3>Phone</h3>
+                        <p><a href="tel:{{ coach.phone }}">{{ coach.phone }}</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h3>Address</h3>
+                        <p>{{ coach.address }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

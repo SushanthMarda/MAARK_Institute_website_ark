@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - MAARK Institute{% endblock %}
+
+{% block content %}
+<!-- Main Content Area -->
+<div class="main-content">
+    <!-- Images / Videos Slider -->
+    <section class="slider-section">
+        <div class="slider-container">
+            <div class="slider">
+                <div class="slide active">
+                    <img src="{% static 'images/image1.png' %}" alt="Training Image 1" class="slide-image">
+                </div>
+                <div class="slide">
+                    <img src="{% static 'images/slider2.jpeg' %}" alt="Training Image 2" class="slide-image">
+                </div>
+                <div class="slide">
+                    <img src="{% static 'images/slider3.jpeg' %}" alt="Training Image 3" class="slide-image">
+                </div>
+                <div class="slide">
+                    <img src="{% static 'images/slider4.jpeg' %}" alt="Training Image 4" class="slide-image">
+                </div>
+                
+            </div>
+            <!-- Pagination Dots -->
+            <div class="pagination">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

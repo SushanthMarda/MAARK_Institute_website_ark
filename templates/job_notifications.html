@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Job Notifications - Mark MCEFRA{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Job Notifications</h1>
+        <p>Latest job openings and career opportunities</p>
+    </div>
+</section>
+
+<section class="job-notifications-section">
+    <div class="container">
+        {% if job_notifications %}
+        <div class="job-notifications-grid">
+            {% for job in job_notifications %}
+            <div class="job-card">
+                <div class="job-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h3>{{ job.role }}</h3>
+                <div class="job-details">
+                    <p><i class="fas fa-calendar-alt"></i> Start Date: {{ job.start_date|date:"F d, Y" }}</p>
+                    <p><i class="fas fa-calendar-check"></i> End Date: {{ job.end_date|date:"F d, Y" }}</p>
+                </div>
+                <a href="{{ job.registration_link }}" target="_blank" class="btn btn-primary">Apply Now</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-data">
+            <i class="fas fa-briefcase"></i>
+            <p>No job notifications available at the moment. Check back later!</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

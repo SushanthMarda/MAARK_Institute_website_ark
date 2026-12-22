@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Contact Details - Mark MCEFRA{% endblock %}
+
+{% block content %}
+<section class="form-section">
+    <div class="container">
+        <div class="form-card">
+            <div class="form-header">
+                <h1>Edit Contact Details</h1>
+                <p>Update contact information displayed on the contact page</p>
+            </div>
+            <form method="POST" class="data-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="id_email">Email</label>
+                    <input type="email" id="id_email" name="email" required value="{% if form.instance.email %}{{ form.instance.email }}{% endif %}">
+                    {% if form.email.errors %}
+                    <span class="error">{{ form.email.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_phone">Phone</label>
+                    <input type="text" id="id_phone" name="phone" required value="{% if form.instance.phone %}{{ form.instance.phone }}{% endif %}">
+                    {% if form.phone.errors %}
+                    <span class="error">{{ form.phone.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_address">Address</label>
+                    <textarea id="id_address" name="address" rows="3" required>{% if form.instance.address %}{{ form.instance.address }}{% endif %}</textarea>
+                    {% if form.address.errors %}
+                    <span class="error">{{ form.address.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_facebook">Facebook URL</label>
+                    <input type="url" id="id_facebook" name="facebook" value="{% if form.instance.facebook %}{{ form.instance.facebook }}{% endif %}">
+                    {% if form.facebook.errors %}
+                    <span class="error">{{ form.facebook.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_twitter">Twitter URL</label>
+                    <input type="url" id="id_twitter" name="twitter" value="{% if form.instance.twitter %}{{ form.instance.twitter }}{% endif %}">
+                    {% if form.twitter.errors %}
+                    <span class="error">{{ form.twitter.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_instagram">Instagram URL</label>
+                    <input type="url" id="id_instagram" name="instagram" value="{% if form.instance.instagram %}{{ form.instance.instagram }}{% endif %}">
+                    {% if form.instagram.errors %}
+                    <span class="error">{{ form.instagram.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_linkedin">LinkedIn URL</label>
+                    <input type="url" id="id_linkedin" name="linkedin" value="{% if form.instance.linkedin %}{{ form.instance.linkedin }}{% endif %}">
+                    {% if form.linkedin.errors %}
+                    <span class="error">{{ form.linkedin.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_office_hours_mon_fri">Monday - Friday Hours</label>
+                    <input type="text" id="id_office_hours_mon_fri" name="office_hours_mon_fri" value="{% if form.instance.office_hours_mon_fri %}{{ form.instance.office_hours_mon_fri }}{% endif %}">
+                    {% if form.office_hours_mon_fri.errors %}
+                    <span class="error">{{ form.office_hours_mon_fri.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_office_hours_saturday">Saturday Hours</label>
+                    <input type="text" id="id_office_hours_saturday" name="office_hours_saturday" value="{% if form.instance.office_hours_saturday %}{{ form.instance.office_hours_saturday }}{% endif %}">
+                    {% if form.office_hours_saturday.errors %}
+                    <span class="error">{{ form.office_hours_saturday.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_office_hours_sunday">Sunday Hours</label>
+                    <input type="text" id="id_office_hours_sunday" name="office_hours_sunday" value="{% if form.instance.office_hours_sunday %}{{ form.instance.office_hours_sunday }}{% endif %}">
+                    {% if form.office_hours_sunday.errors %}
+                    <span class="error">{{ form.office_hours_sunday.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Contact Details</button>
+                    <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

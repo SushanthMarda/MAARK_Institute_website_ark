@@ -1,0 +1,497 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard - Mark MCEFRA{% endblock %}
+
+{% block content %}
+<div class="admin-dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <!--<div class="sidebar-header">
+            <img src="{% static 'images/logo.png' %}" alt="MAARK Institute Logo" class="sidebar-logo">
+            <h2 class="sidebar-title">MAARK INSTITUTE</h2>
+        </div>-->
+        
+        <nav class="sidebar-nav">
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-section="dashboard">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-section="events">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Events</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-section="success-stories">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-trophy"></i>
+                        <span>Success Stories</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-section="coach-details">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-user-tie"></i>
+                        <span>Coach Details</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-section="infrastructure">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-building"></i>
+                        <span>Infrastructure</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-section="job-notifications">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Job Notifications</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-section="contact-management">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-envelope"></i>
+                        <span>Contact Management</span>
+                    </a>
+                </li>
+                <li class="menu-item logout-item">
+                    <a href="{% url 'logout' %}" class="menu-link logout-link">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <div class="section-header">
+                <h1>Dashboard</h1>
+                <p>Welcome, {{ user.username }}</p>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>{{ total_events }}</h3>
+                        <p>Total Events</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>{{ total_stories }}</h3>
+                        <p>Success Stories</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Motivational Quote -->
+            <div class="quote-card">
+                <i class="fas fa-quote-left"></i>
+                <p>{{ quote }}</p>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section id="events" class="content-section">
+            <div class="section-header">
+                <h1>Events</h1>
+                <a href="{% url 'add_event' %}" class="btn btn-primary">Add Event</a>
+            </div>
+            
+            <div class="content-card">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for event in events %}
+                            <tr>
+                                <td>{{ event.title }}</td>
+                                <td>{{ event.date|date:"F d, Y" }}</td>
+                                <td><span class="status-badge {{ event.status }}">{{ event.status|title }}</span></td>
+                                <td>
+                                    <a href="{% url 'edit_event' event.id %}" class="btn btn-secondary btn-sm">Edit</a>
+                                    <button onclick="deleteEvent({{ event.id }})" class="btn btn-danger btn-sm">Delete</button>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center">No events found</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Stories Section -->
+        <section id="success-stories" class="content-section">
+            <div class="section-header">
+                <h1>Success Stories</h1>
+                <a href="{% url 'add_story' %}" class="btn btn-primary">Add Story</a>
+            </div>
+            
+            <div class="content-card">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Achievement</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for story in stories %}
+                            <tr>
+                                <td>{{ story.student_name }}</td>
+                                <td>{{ story.achievement }}</td>
+                                <td>{{ story.created_at|date:"F d, Y" }}</td>
+                                <td>
+                                    <a href="{% url 'edit_story' story.id %}" class="btn btn-secondary btn-sm">Edit</a>
+                                    <button onclick="deleteStory({{ story.id }})" class="btn btn-danger btn-sm">Delete</button>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center">No success stories found</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Coach Details Section -->
+        <section id="coach-details" class="content-section">
+            <div class="section-header">
+                <h1>Coach Details</h1>
+                <a href="{% url 'manage_coach' %}" class="btn btn-primary">Manage Coach</a>
+            </div>
+            
+            <div class="content-card">
+                {% if coach %}
+                <div class="coach-profile">
+                    <div class="coach-avatar">
+                        {% if coach.image %}
+                        <img src="{{ coach.image.url }}" alt="{{ coach.name }}">
+                        {% else %}
+                        <i class="fas fa-user"></i>
+                        {% endif %}
+                    </div>
+                    <div class="coach-info">
+                        <h2>{{ coach.name }}</h2>
+                        <p class="designation">{{ coach.designation }}</p>
+                        <div class="coach-details">
+                            <p><i class="fas fa-envelope"></i> {{ coach.email }}</p>
+                            <p><i class="fas fa-phone"></i> {{ coach.phone }}</p>
+                            <p><i class="fas fa-map-marker-alt"></i> {{ coach.address }}</p>
+                        </div>
+                        <div class="coach-vision-mission">
+                            <h3>Vision</h3>
+                            <p>{{ coach.vision }}</p>
+                            <h3>Mission</h3>
+                            <p>{{ coach.mission }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="no-data">
+                    <i class="fas fa-user-tie"></i>
+                    <p>No coach information available. Add coach details now.</p>
+                </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- Infrastructure Section -->
+        <section id="infrastructure" class="content-section">
+            <div class="section-header">
+                <h1>Infrastructure</h1>
+                <a href="{% url 'add_infrastructure' %}" class="btn btn-primary">Add Infrastructure</a>
+            </div>
+            
+            <div class="content-card">
+                {% if infrastructure %}
+                <div class="infrastructure-grid">
+                    {% for item in infrastructure %}
+                    <div class="infrastructure-item" onclick="showInfrastructureDetails({{ item.id }})">
+                        {% if item.image %}
+                        <img src="{{ item.image.url }}" alt="{{ item.title }}" class="infrastructure-image">
+                        {% else %}
+                        <div class="infrastructure-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        {% endif %}
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.description|truncatewords:10 }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="no-data">
+                    <i class="fas fa-building"></i>
+                    <p>No infrastructure items available. Add infrastructure items now.</p>
+                </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- Contact Management Section -->
+        <section id="contact-management" class="content-section">
+            <div class="section-header">
+                <h1>Contact Management</h1>
+                <a href="{% url 'edit_contact_details' %}" class="btn btn-primary">Edit Contact Details</a>
+            </div>
+            
+            <div class="content-card">
+                {% if coach %}
+                <div class="coach-details">
+                    <div class="coach-info-grid">
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <span class="info-label">Email:</span>
+                            <span class="info-value">{{ coach.email }}</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-phone"></i>
+                            <span class="info-label">Phone:</span>
+                            <span class="info-value">{{ coach.phone }}</span>
+                        </div>
+                        <div class="info-item full-width">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span class="info-label">Address:</span>
+                            <span class="info-value">{{ coach.address }}</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fab fa-facebook"></i>
+                            <span class="info-label">Facebook:</span>
+                            <span class="info-value">{{ coach.facebook|default:"Not set" }}</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fab fa-twitter"></i>
+                            <span class="info-label">Twitter:</span>
+                            <span class="info-value">{{ coach.twitter|default:"Not set" }}</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fab fa-instagram"></i>
+                            <span class="info-label">Instagram:</span>
+                            <span class="info-value">{{ coach.instagram|default:"Not set" }}</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fab fa-linkedin"></i>
+                            <span class="info-label">LinkedIn:</span>
+                            <span class="info-value">{{ coach.linkedin|default:"Not set" }}</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-clock"></i>
+                            <span class="info-label">Mon-Fri:</span>
+                            <span class="info-value">{{ coach.office_hours_mon_fri }}</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-clock"></i>
+                            <span class="info-label">Saturday:</span>
+                            <span class="info-value">{{ coach.office_hours_saturday }}</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-clock"></i>
+                            <span class="info-label">Sunday:</span>
+                            <span class="info-value">{{ coach.office_hours_sunday }}</span>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="no-data">
+                    <i class="fas fa-envelope-open"></i>
+                    <p>No contact information available. Click "Edit Contact Details" to add contact information.</p>
+                </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- Job Notifications Section -->
+        <section id="job-notifications" class="content-section">
+            <div class="section-header">
+                <h1>Job Notifications</h1>
+                <a href="{% url 'add_job_notification' %}" class="btn btn-primary">Add Job Notification</a>
+            </div>
+            
+            <div class="content-card">
+                {% if job_notifications %}
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Role</th>
+                            <th>Registration Link</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for job in job_notifications %}
+                        <tr>
+                            <td>{{ job.role }}</td>
+                            <td><a href="{{ job.registration_link }}" target="_blank" class="btn-link">Apply Now</a></td>
+                            <td>{{ job.start_date|date:"F d, Y" }}</td>
+                            <td>{{ job.end_date|date:"F d, Y" }}</td>
+                            <td>
+                                <a href="{% url 'edit_job_notification' job.id %}" class="btn btn-secondary btn-sm">Edit</a>
+                                <button onclick="deleteJobNotification({{ job.id }})" class="btn btn-danger btn-sm">Delete</button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="no-data">
+                    <i class="fas fa-briefcase"></i>
+                    <p>No job notifications available. Add job notifications now.</p>
+                </div>
+                {% endif %}
+            </div>
+        </section>
+    </main>
+</div>
+
+{% block extra_js %}
+<script>
+// Dynamic content switching
+document.addEventListener('DOMContentLoaded', function() {
+    const menuItems = document.querySelectorAll('.menu-item');
+    const contentSections = document.querySelectorAll('.content-section');
+
+    menuItems.forEach(item => {
+        item.addEventListener('click', function(e) {
+            // Skip if it's the logout item
+            if (item.classList.contains('logout-item')) {
+                return;
+            }
+            
+            e.preventDefault();
+            
+            // Remove active class from all menu items
+            menuItems.forEach(mi => mi.classList.remove('active'));
+            
+            // Add active class to clicked menu item
+            this.classList.add('active');
+            
+            // Get the section to show
+            const sectionId = this.getAttribute('data-section');
+            
+            // Hide all content sections
+            contentSections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show the selected section
+            document.getElementById(sectionId).classList.add('active');
+        });
+    });
+});
+
+function deleteEvent(eventId) {
+    if (confirm('Are you sure you want to delete this event?')) {
+        fetch(`/dashboard/delete-event/${eventId}/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+            },
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert(data.message);
+                location.reload();
+            } else {
+                alert(data.message);
+            }
+        });
+    }
+}
+
+function deleteStory(storyId) {
+    if (confirm('Are you sure you want to delete this success story?')) {
+        fetch(`/dashboard/delete-story/${storyId}/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+            },
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert(data.message);
+                location.reload();
+            } else {
+                alert(data.message);
+            }
+        });
+    }
+}
+
+function showInfrastructureDetails(itemId) {
+    // This will be enhanced later with a modal
+    alert('Infrastructure details feature coming soon!');
+}
+
+function deleteJobNotification(jobId) {
+    if (confirm('Are you sure you want to delete this job notification?')) {
+        fetch(`/dashboard/delete-job/${jobId}/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+            },
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert(data.message);
+                location.reload();
+            } else {
+                alert(data.message);
+            }
+        });
+    }
+}
+
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+</script>
+{% endblock %}
+{% endblock %}

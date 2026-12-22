@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us - Mark MCEFRA{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>About Us</h1>
+        <p>Learn more about our institute and mission</p>
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="container">
+        {% if coach %}
+        <div class="about-content">
+            <div class="about-image">
+                {% if coach.image %}
+                <img src="{{ coach.image.url }}" alt="{{ coach.name }}" class="coach-image">
+                {% else %}
+                <div class="coach-image placeholder">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                {% endif %}
+            </div>
+            <div class="about-text">
+                <h2>{{ coach.name }}</h2>
+                <p class="coach-designation">{{ coach.designation }}</p>
+                <div class="coach-bio">
+                    <h3>About the Coach</h3>
+                    <p>{{ coach.bio }}</p>
+                </div>
+                <div class="vision-mission">
+                    <div class="vision">
+                        <h3><i class="fas fa-eye"></i> Our Vision</h3>
+                        <p>{{ coach.vision }}</p>
+                    </div>
+                    <div class="mission">
+                        <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
+                        <p>{{ coach.mission }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="no-data">
+            <p>Coach information will be added soon.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<section class="institute-info">
+    <div class="container">
+        <h2 class="section-title">ABOUT MAARK DEFENCE ACADEMY</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <i class="fas fa-dumbbell"></i>
+                <h3>Physical Training</h3>
+                <p>Build strength, endurance, discipline, and confidence through structured physical training programs designed for fitness, stamina, and overall body development.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>Exams Preparation</h3>
+                <p>Get expert guidance and focused preparation for competitive exams with structured study plans, practice sessions, and motivational support to achieve success.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-apple-alt"></i>
+                <h3>Proper Diet</h3>
+                <p>Learn the importance of balanced nutrition and healthy eating habits with personalized diet guidance that supports fitness, performance, and overall wellness.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-running"></i>
+                <h3>Sports Training</h3>
+                <p>Enhance athletic skills, teamwork, agility, and sportsmanship through professional coaching and specialized sports training programs for all fitness levels.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

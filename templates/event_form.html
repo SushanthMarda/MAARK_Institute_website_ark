@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ action }} Event - Mark MCEFRA{% endblock %}
+
+{% block content %}
+<section class="form-section">
+    <div class="container">
+        <div class="form-card">
+            <div class="form-header">
+                <h1>{{ action }} Event</h1>
+                <p>Fill in the event details below</p>
+            </div>
+            <form method="POST" enctype="multipart/form-data" class="data-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="id_title">Event Title</label>
+                    <input type="text" id="id_title" name="title" required value="{% if form.instance.title %}{{ form.instance.title }}{% endif %}">
+                    {% if form.title.errors %}
+                    <span class="error">{{ form.title.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_description">Description</label>
+                    <textarea id="id_description" name="description" required>{{ form.instance.description|default:"" }}</textarea>
+                    {% if form.description.errors %}
+                    <span class="error">{{ form.description.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_date">Date</label>
+                    <input type="date" id="id_date" name="date" required value="{% if form.instance.date %}{{ form.instance.date|date:'Y-m-d' }}{% endif %}">
+                    {% if form.date.errors %}
+                    <span class="error">{{ form.date.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_image">Event Image</label>
+                    <input type="file" id="id_image" name="image" accept="image/*">
+                    {% if form.instance.image %}
+                    <p class="current-image">Current image: <img src="{{ form.instance.image.url }}" alt="Current" class="thumbnail"></p>
+                    {% endif %}
+                    {% if form.image.errors %}
+                    <span class="error">{{ form.image.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_status">Status</label>
+                    <select id="id_status" name="status" required>
+                        <option value="upcoming" {% if form.instance.status == 'upcoming' %}selected{% endif %}>Upcoming</option>
+                        <option value="ongoing" {% if form.instance.status == 'ongoing' %}selected{% endif %}>Ongoing</option>
+                        <option value="completed" {% if form.instance.status == 'completed' %}selected{% endif %}>Completed</option>
+                    </select>
+                    {% if form.status.errors %}
+                    <span class="error">{{ form.status.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">{{ action }} Event</button>
+                    <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ action }} Job Notification - Mark MCEFRA{% endblock %}
+
+{% block content %}
+<section class="form-section">
+    <div class="container">
+        <div class="form-card">
+            <div class="form-header">
+                <h1>{{ action }} Job Notification</h1>
+                <p>Fill in the job notification details below</p>
+            </div>
+            <form method="POST" class="data-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="id_role">Role/Position</label>
+                    <input type="text" id="id_role" name="role" required value="{% if form.instance.role %}{{ form.instance.role }}{% endif %}">
+                    {% if form.role.errors %}
+                    <span class="error">{{ form.role.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_registration_link">Registration Link</label>
+                    <input type="url" id="id_registration_link" name="registration_link" required value="{% if form.instance.registration_link %}{{ form.instance.registration_link }}{% endif %}">
+                    {% if form.registration_link.errors %}
+                    <span class="error">{{ form.registration_link.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_start_date">Start Date</label>
+                    <input type="date" id="id_start_date" name="start_date" required value="{% if form.instance.start_date %}{{ form.instance.start_date|date:'Y-m-d' }}{% endif %}">
+                    {% if form.start_date.errors %}
+                    <span class="error">{{ form.start_date.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_end_date">End Date</label>
+                    <input type="date" id="id_end_date" name="end_date" required value="{% if form.instance.end_date %}{{ form.instance.end_date|date:'Y-m-d' }}{% endif %}">
+                    {% if form.end_date.errors %}
+                    <span class="error">{{ form.end_date.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">{{ action }} Job Notification</button>
+                    <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

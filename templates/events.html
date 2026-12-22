@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Events - Mark MCEFRA{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Events</h1>
+        <p>Stay updated with our upcoming and past events</p>
+    </div>
+</section>
+
+<section class="events-section">
+    <div class="container">
+        {% if ongoing_events %}
+        <div class="events-category">
+            <h2 class="section-title">Ongoing Events</h2>
+            <div class="events-grid">
+                {% for event in ongoing_events %}
+                <div class="event-card">
+                    {% if event.image %}
+                    <img src="{{ event.image.url }}" alt="{{ event.title }}" class="event-image">
+                    {% else %}
+                    <div class="event-image placeholder">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    {% endif %}
+                    <div class="event-content">
+                        <span class="event-status ongoing">Ongoing</span>
+                        <h3>{{ event.title }}</h3>
+                        <p class="event-date"><i class="fas fa-calendar"></i> {{ event.date|date:"F d, Y" }}</p>
+                        <p class="event-description">{{ event.description }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if upcoming_events %}
+        <div class="events-category">
+            <h2 class="section-title">Upcoming Events</h2>
+            <div class="events-grid">
+                {% for event in upcoming_events %}
+                <div class="event-card">
+                    {% if event.image %}
+                    <img src="{{ event.image.url }}" alt="{{ event.title }}" class="event-image">
+                    {% else %}
+                    <div class="event-image placeholder">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    {% endif %}
+                    <div class="event-content">
+                        <span class="event-status upcoming">Upcoming</span>
+                        <h3>{{ event.title }}</h3>
+                        <p class="event-date"><i class="fas fa-calendar"></i> {{ event.date|date:"F d, Y" }}</p>
+                        <p class="event-description">{{ event.description }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if completed_events %}
+        <div class="events-category">
+            <h2 class="section-title">Completed Events</h2>
+            <div class="events-grid">
+                {% for event in completed_events %}
+                <div class="event-card">
+                    {% if event.image %}
+                    <img src="{{ event.image.url }}" alt="{{ event.title }}" class="event-image">
+                    {% else %}
+                    <div class="event-image placeholder">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    {% endif %}
+                    <div class="event-content">
+                        <span class="event-status completed">Completed</span>
+                        <h3>{{ event.title }}</h3>
+                        <p class="event-date"><i class="fas fa-calendar"></i> {{ event.date|date:"F d, Y" }}</p>
+                        <p class="event-description">{{ event.description }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if not ongoing_events and not upcoming_events and not completed_events %}
+        <div class="no-data">
+            <i class="fas fa-calendar-times"></i>
+            <p>No events available at the moment. Check back later!</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

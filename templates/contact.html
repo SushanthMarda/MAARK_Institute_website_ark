@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us - Mark MCEFRA{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Contact Us</h1>
+        <p>Get in touch with us for any queries</p>
+    </div>
+</section>
+
+<section class="contact-section">
+    <div class="container">
+        {% if coach %}
+        <div class="contact-content">
+            <div class="contact-info">
+                <h2>Get In Touch</h2>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <i class="fas fa-user"></i>
+                        <div>
+                            <h3>Advisory Coach</h3>
+                            <p>{{ coach.name }}</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p><a href="mailto:{{ coach.email }}">{{ coach.email }}</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Phone</h3>
+                            <p><a href="tel:{{ coach.phone }}">{{ coach.phone }}</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Address</h3>
+                            <p>{{ coach.address }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <h3>Follow Us</h3>
+                    {% if coach.facebook %}
+                    <a href="{{ coach.facebook }}" target="_blank" class="social-link"><i class="fab fa-facebook"></i></a>
+                    {% endif %}
+                    {% if coach.twitter %}
+                    <a href="{{ coach.twitter }}" target="_blank" class="social-link"><i class="fab fa-twitter"></i></a>
+                    {% endif %}
+                    {% if coach.instagram %}
+                    <a href="{{ coach.instagram }}" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+                    {% endif %}
+                    {% if coach.linkedin %}
+                    <a href="{{ coach.linkedin }}" target="_blank" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="contact-map">
+                <h2>Find Us</h2>
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3844.8!2d82.9362211!3d17.8562231!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a397f93dc18fc21:0xfd0c33720f0e2fde!2sMAARK+INSTITUTE!5e0!3m2!1sen!2sin!4v1716153600000!5m2!1sen!2sin"
+                        width="100%"
+                        height="400"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <p class="map-address">{{ coach.address }}</p>
+            </div>
+        </div>
+        {% else %}
+        <div class="no-data">
+            <p>Contact information will be added soon.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<section class="contact-hours">
+    <div class="container">
+        <h2 class="section-title">Office Hours</h2>
+        <div class="hours-grid">
+            <div class="hours-item">
+                <i class="fas fa-clock"></i>
+                <h3>Monday - Friday</h3>
+                <p>{{ coach.office_hours_mon_fri }}</p>
+            </div>
+            <div class="hours-item">
+                <i class="fas fa-clock"></i>
+                <h3>Saturday</h3>
+                <p>{{ coach.office_hours_saturday }}</p>
+            </div>
+            <div class="hours-item">
+                <i class="fas fa-clock"></i>
+                <h3>Sunday</h3>
+                <p>{{ coach.office_hours_sunday }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

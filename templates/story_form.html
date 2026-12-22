@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ action }} Success Story - Mark MCEFRA{% endblock %}
+
+{% block content %}
+<section class="form-section">
+    <div class="container">
+        <div class="form-card">
+            <div class="form-header">
+                <h1>{{ action }} Success Story</h1>
+                <p>Fill in the success story details below</p>
+            </div>
+            <form method="POST" enctype="multipart/form-data" class="data-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="id_student_name">Student Name</label>
+                    <input type="text" id="id_student_name" name="student_name" required value="{% if form.instance.student_name %}{{ form.instance.student_name }}{% endif %}">
+                    {% if form.student_name.errors %}
+                    <span class="error">{{ form.student_name.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_achievement">Achievement/Job Details</label>
+                    <input type="text" id="id_achievement" name="achievement" required value="{% if form.instance.achievement %}{{ form.instance.achievement }}{% endif %}">
+                    {% if form.achievement.errors %}
+                    <span class="error">{{ form.achievement.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_description">Success Journey Description</label>
+                    <textarea id="id_description" name="description" required>{{ form.instance.description|default:"" }}</textarea>
+                    {% if form.description.errors %}
+                    <span class="error">{{ form.description.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_batch">Batch Year</label>
+                    <input type="text" id="id_batch" name="batch" placeholder="e.g., 2023" value="{% if form.instance.batch %}{{ form.instance.batch }}{% endif %}">
+                    {% if form.batch.errors %}
+                    <span class="error">{{ form.batch.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_image">Student Image</label>
+                    <input type="file" id="id_image" name="image" accept="image/*">
+                    {% if form.instance.image %}
+                    <p class="current-image">Current image: <img src="{{ form.instance.image.url }}" alt="Current" class="thumbnail"></p>
+                    {% endif %}
+                    {% if form.image.errors %}
+                    <span class="error">{{ form.image.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">{{ action }} Success Story</button>
+                    <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
