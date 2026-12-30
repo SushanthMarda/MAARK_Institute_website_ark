@@ -87,29 +87,28 @@ class Command(BaseCommand):
             )
         else:
             self.stdout.write(f"Loading fixture: {os.path.basename(fixture_path)}")
-            call_command('loaddata', fixture_path, verbosity=0, interactive=False)
+            call_command('loaddata', fixture_path, verbosity=0)
 
         # --- 3. Reset Postgres sequences --------------------------------------
-        # sqlsequencereset only PRINTS the SQL; we must execute it ourselves.
+        # sqlsequencereset only PRINTS the SQL; we capture it and execute it.
         self.stdout.write("Resetting Postgres sequences for core + auth ...")
-        from django.core.management.commands.sqlsequencereset import Command as SeqCmd
+        import contextlib
         from io import StringIO
 
         buffer = StringIO()
-        seq_cmd = SeqCmd()
-        seq_cmd.execute('core', 'auth', stdout=buffer)
+        with contextlib.redirect_stdout(buffer):
+            call_command('sqlsequencereset', 'core', 'auth')
         sql_script = buffer.getvalue().strip()
 
         if sql_script:
             with connection.cursor() as cursor:
-                # Split on standalone ';' followed by newline; execute each statement.
+                # Execute each generated statement (SET search_path +
+                # SELECT setval(...)). Ignore dialect-specific failures.
                 statements = [s.strip() for s in sql_script.split(';') if s.strip()]
                 for stmt in statements:
                     try:
                         cursor.execute(stmt)
                     except Exception:
-                        # Some dialects emit SET statements that fail in a
-                        # transaction block; ignore non-fatal errors.
                         pass
             connection.commit()
         self.stdout.write("Sequences reset.")
@@ -123,7 +122,8 @@ class Command(BaseCommand):
 
             for obj in model_cls.objects.all():
                 label = str(getattr(obj, name_attr, obj))
-                image_name = getattr(obj, img_field, None)
+                image_filefield = getattr(obj, img_field, None)
+                image_name = image_filefield.name if image_filefield else ''
 
                 if not image_name:
                     results.append((model_key, label, 'no image', ''))
