@@ -148,6 +148,18 @@ MEDIA_ROOT = BASE_DIR / 'media'
 CLOUDINARY_URL = os.environ.get('CLOUDINARY_URL')
 if CLOUDINARY_URL:
     INSTALLED_APPS += ['cloudinary_storage', 'cloudinary']
+    # django-cloudinary-storage requires an explicit CLOUDINARY_STORAGE dict;
+    # parse credentials from CLOUDINARY_URL (values are never logged/printed).
+    # Supports both cloudinary://API_KEY:API_SECRET@CLOUD_NAME and
+    # https://API_KEY:API_SECRET@CLOUD_NAME (credentials never logged).
+    from urllib.parse import urlparse
+    _cp = urlparse(CLOUDINARY_URL)
+    CLOUDINARY_STORAGE = {
+        'CLOUD_NAME': _cp.netloc.rsplit('@', 1)[-1] if '@' in _cp.netloc else _cp.path.lstrip('/'),
+        'API_KEY': _cp.username or '',
+        'API_SECRET': _cp.password or '',
+        'SECURE': True,
+    }
     STORAGES['default'] = {
         'BACKEND': 'cloudinary_storage.storage.MediaCloudinaryStorage',
     }
